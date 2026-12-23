@@ -1,0 +1,19 @@
+version: 1
+name: dynamis-fitness-club
+runtime: node22
+size: small
+build:
+  install: npm ci
+  command: npm run build
+release: npm run migrate        # creates tables, safe to run on every deploy
+services:
+  web:
+    start: node server/index.js
+    port: 3000
+    healthcheck: /health
+database:
+  postgres: 16
+env:
+  NODE_ENV: production
+# Optional, set on the app's Variables tab to create the staff account:
+#   ADMIN_EMAIL, ADMIN_PASSWORD (at least 12 characters)
